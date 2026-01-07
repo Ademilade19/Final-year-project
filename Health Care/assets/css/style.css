@@ -1,0 +1,714 @@
+/* --- Maternal Health Color Palette --- */
+:root {
+    --color-primary: #77c8c4;      /* Calming Teal/Aqua (Main action color) */
+    --color-secondary: #f4b4a6;    /* Soft Peach/Rose (Accent/Warning color) */
+    --color-background: #f8fcfc;   /* Very light, clean background */
+    --color-text-dark: #334e5c;    /* Dark Navy/Slate (Readable text) */
+    --color-white: #ffffff;
+    --color-shadow: rgba(0, 0, 0, 0.15);
+    --color-success: #38a169;      /* Green for successful registration */
+    --color-error: #cc0000;        /* Red for errors */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+/* --- Header and Logo --- */
+header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.logo-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+header .fas {
+    font-size: 2rem;
+}
+
+/* --- Main Layout --- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align forms to the top */
+    padding: 40px 20px;
+}
+
+.form-card {
+    background: var(--color-white);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px var(--color-shadow);
+    width: 100%;
+    max-width: 500px;
+}
+
+.form-card h2 {
+    text-align: center;
+    color: var(--color-text-dark);
+    margin-bottom: 25px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* --- Tab Selector (Login/Register Buttons) --- */
+.tab-selector {
+    display: flex;
+    margin-bottom: 25px;
+}
+
+.tab {
+    flex-grow: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #888;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-primary);
+    font-weight: 700;
+}
+
+/* --- Form Input Styles --- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group-row {
+    display: flex;
+    gap: 15px;
+}
+
+.input-group-row .input-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+}
+label .fas {
+    margin-right: 5px;
+    color: var(--color-primary);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+    outline: none;
+}
+
+/* Password Toggle Styling */
+.password-toggle-container {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: var(--color-primary);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #5aa7a4; 
+}
+
+/* --- Utility Classes & Status Messages --- */
+.hidden {
+    display: none;
+}
+
+.id-note {
+    background-color: #f0fafa; 
+    border-left: 5px solid var(--color-secondary);
+    padding: 12px;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    color: var(--color-text-dark);
+    border-radius: 4px;
+}
+
+.status-message {
+    padding: 15px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.status-message .fas {
+    margin-right: 8px;
+}
+
+.status-message.success {
+    background-color: #e6f9ed;
+    color: var(--color-success); 
+    border: 1px solid var(--color-success);
+}
+
+.status-message.error {
+    background-color: #fcebeb;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+
+/* --- Dashboard Specific Styles --- */
+.dashboard-main {
+    padding: 20px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.main-header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo-link {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    margin-left: 25px;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-secondary);
+}
+
+.welcome-banner {
+    background-color: #eaf8f8; /* Very light teal */
+    color: var(--color-text-dark);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--color-primary);
+}
+.welcome-banner h2 {
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+}
+
+/* --- Dashboard Grid Layout --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.metric-card {
+    background: var(--color-white);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+}
+
+.metric-card h3 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.icon-box {
+    float: right;
+    font-size: 2rem;
+    color: var(--color-secondary);
+}
+
+.data-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.status-indicator {
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.status-indicator.normal {
+    color: var(--color-success, #38a169);
+}
+
+.status-indicator.alert {
+    color: var(--color-error, #cc0000);
+    font-weight: 700;
+}
+
+/* --- Chart and Doctor Card Styles --- */
+.chart-container {
+    grid-column: 1 / span 2;
+    background: var(--color-white);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.chart-container h3 {
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.doctor-info-card {
+    grid-column: 3 / 4;
+    background: var(--color-white);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.doctor-info-card h3 {
+    color: var(--color-text-dark);
+    margin-bottom: 15px;
+}
+.unassigned-alert {
+    padding: 10px;
+    background-color: var(--color-secondary);
+    border-radius: 5px;
+    color: var(--color-text-dark);
+}
+
+
+/* --- Profile Page Styles --- */
+.profile-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 30px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--color-white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.profile-details h2, .profile-assignment h2 {
+    color: var(--color-primary);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+}
+.profile-details h2 .fas, .profile-assignment h2 .fas {
+    margin-right: 10px;
+}
+
+.detail-row {
+    display: flex;
+    padding: 10px 0;
+    border-bottom: 1px dashed #f0f0f0;
+}
+
+.detail-label {
+    flex: 1;
+    font-weight: 600;
+    color: #666;
+}
+
+.detail-value {
+    flex: 2;
+    color: var(--color-text-dark);
+}
+
+.detail-value.highlight {
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.detail-value.address-block {
+    white-space: pre-wrap; /* Preserve line breaks from nl2br() */
+}
+
+.detail-note {
+    padding: 15px;
+    border-radius: 6px;
+    margin: 20px 0;
+    font-size: 0.95rem;
+}
+
+.detail-note.alert {
+    background-color: #fcebeb; /* Light red */
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+.detail-note.info {
+    background-color: #eaf8f8; /* Light teal */
+    color: var(--color-text-dark);
+    border: 1px solid var(--color-primary);
+}
+
+.btn-secondary {
+    padding: 12px 20px;
+    border: 1px solid var(--color-primary);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #f0fafa;
+}
+
+.btn-primary-alt {
+    /* Style this to contrast slightly with the primary button */
+    padding: 12px 20px;
+    border: none;
+    background-color: var(--color-secondary);
+    color: var(--color-text-dark);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.btn-primary-alt:hover {
+    background-color: #f7c9c0;
+}
+
+
+/* --- Dashboard General Layout --- */
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* --- Section 1: Key Metrics (The Counts) --- */
+
+.row.mb-4 > div {
+    /* Ensures consistent spacing around the metric cards */
+    padding: 0 10px;
+}
+
+.card {
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-body h1.display-4 {
+    /* Styling for the large count numbers */
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.card-body h5.card-title {
+    font-weight: 600;
+}
+
+/* Ensure the danger card is visually striking for pending alerts */
+.card.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+/* --- Section 2 & 3: Tables and Cards --- */
+
+/* Styling the main patient table cards */
+.card.shadow-lg {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0;
+    font-size: 1.15rem;
+    padding: 15px;
+    font-weight: 700;
+}
+
+.table-responsive {
+    border-radius: 0 0 10px 10px; /* Match card rounding */
+}
+
+.table thead th {
+    /* Style for table headers */
+    font-weight: 600;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    vertical-align: middle;
+}
+
+/* Highlight for Urgent Patients Table (Section 2) */
+.card.border-danger {
+    border: 2px solid #dc3545 !important;
+}
+
+/* Ensure the rows for urgent alerts are noticeable */
+.table-danger {
+    background-color: #f8d7da !important; /* Light red background */
+}
+.table-danger:hover {
+    background-color: #f5c6cb !important;
+}
+.table-warning {
+    background-color: #fff3cd !important;
+}
+
+/* Style the action buttons */
+.btn-sm {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+}
+
+/* Style the badges for alert counts */
+.badge-danger {
+    background-color: #dc3545;
+    font-size: 0.85rem;
+    padding: 6px 8px;
+}
+
+/* Utility to ensure icons are nicely spaced */
+.card-title i, .card-header i {
+    margin-right: 8px;
+}
+
+
+
+
+
+
+
+
+
+/* ======================================= */
+/* 1. General Layout and Container Styling */
+/* ======================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+h2 {
+    color: #007bff; /* Primary color */
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* ======================================= */
+/* 2. Dynamic Toggle Button Styling */
+/* ======================================= */
+.btn-group button {
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 0.25rem !important;
+    margin-right: 5px;
+    padding: 10px 15px;
+}
+
+/* Active State for Normal Readings */
+#btn-readings.active {
+    background-color: #007bff;
+    border-color: #007bff;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Active State for Alert History */
+#btn-alerts.active {
+    background-color: #dc3545; /* Red for alerts */
+    border-color: #dc3545;
+    box-shadow: 0 2px 5px rgba(220, 53, 69, 0.3);
+}
+
+/* Inactive Button Style */
+.btn-secondary {
+    background-color: #f8f9fa; 
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+}
+
+/* ======================================= */
+/* 3. History Table Styling (Applies to both) */
+/* ======================================= */
+#historyTable {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* Professional shadow */
+    background-color: #fff;
+    border-radius: 0.5rem;
+    overflow: hidden; /* Clips the shadow and table content cleanly */
+}
+
+#historyTable thead th {
+    /* Header style */
+    background-color: #343a40; /* Darker header for contrast */
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 12px 15px;
+    border-bottom: 3px solid #007bff; /* Primary color underline */
+    text-align: left;
+}
+
+#historyTable tbody td {
+    padding: 10px 15px;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+/* Zebra striping provided by Bootstrap's .table-striped, but added clarity here */
+#historyTable tbody tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+#historyTable tbody tr:hover {
+    background-color: #e9ecef; /* Light gray on hover */
+    cursor: default;
+}
+
+/* ======================================= */
+/* 4. Badge and Status Formatting */
+/* ======================================= */
+.badge {
+    padding: 0.4em 0.8em;
+    font-size: 85%;
+    font-weight: 700;
+    border-radius: 0.25rem;
+    text-transform: uppercase;
+}
+
+/* Alert Type Badge (Used in Alerts Table) */
+.badge-danger {
+    color: #fff;
+    background-color: #dc3545;
+}
+
+/* Status Badges (Used in Alerts Table) */
+.badge-success {
+    color: #fff;
+    background-color: #28a745; /* READ status */
+}
+
+.badge-warning {
+    color: #212529;
+    background-color: #ffc107; /* UNREAD status */
+}
+
+/* Loading Message */
+#loading-message {
+    font-size: 1.1rem;
+    color: #6c757d;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border: 1px dashed #ced4da;
+    border-radius: 0.25rem;
+    margin-top: 20px;
+}
+
+
+
+
+
+
+
+
